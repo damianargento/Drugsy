@@ -1,4 +1,6 @@
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import FastAPI, HTTPException, Depends, Request
+import time
+from collections import defaultdict
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Dict, Any
 import uuid
@@ -28,7 +30,7 @@ port = int(os.environ.get("PORT"))
 # Create database tables
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Drugsy, the healthy chatbot", description="API for drug interaction bot", version="1.0.0")
+app = FastAPI(title="AmpliaDoc", description="Medication review API for clinical teams", version="1.0.0")
 
 if os.getenv("DEV_MODE") == "True":
     # Configure CORS for all environments
@@ -44,7 +46,9 @@ else:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[
-            "https://drugsy.web.app",            # Production frontend
+            "https://ampliadoc.web.app",        # Production frontend
+            "https://ampliadoc.firebaseapp.com",
+            "https://drugsy.web.app",            # Legacy frontend
             "https://drugsy.firebaseapp.com",    # Alternative production frontend URL
             "https://drugsy-backend-750774374925.us-central1.run.app",  # Backend URL (for API docs)
         ],
@@ -197,13 +201,25 @@ def save_conversations(conversations_dict):
 conversations: Dict[str, ApiState] = load_conversations()
 
 # Get welcome message
+@app.get("/warmup")
+async def healthz():
+    return {"status": "ok"}
+
 @app.get("/welcome")
 async def get_welcome_message():
     return {"welcome_message": WELCOME_MSG.strip()}
 
+_rate = defaultdict(list)
+def _check_rate(ip: str):
+    now = time.time()
+    hits = [t for t in _rate[ip] if now - t < 3600]
+    if len(hits) >= 30:
+        raise HTTPException(status_code=429, detail="Rate limit: 30 messages per hour.")
+    hits.append(now); _rate[ip] = hits
+
 @app.post("/chat", response_model=BotResponse)
-async def chat(request: PromptRequest, current_user: schemas.User = Depends(get_current_user_optional)):
-    # Generate a new conversation ID if not provided
+async def chat(request: PromptRequest, http_request: Request, current_user: schemas.User = Depends(get_current_user_optional)):
+    _check_rate(http_request.client.host if http_request.client else "unknown")
     conversation_id = request.conversation_id or str(uuid.uuid4())
     # Get or initialize conversation state
     print("\n==== CHAT REQUEST ====")
@@ -310,7 +326,12 @@ async def chat(request: PromptRequest, current_user: schemas.User = Depends(get_
 
         # Get the bot's response (last message)
         bot_response = result_state["messages"][-1].content
-        print(f"Bot response: {bot_response[:50]}...")
+        if isinstance(bot_response, list):
+            bot_response = "".join(
+                part.get("text", "") if isinstance(part, dict) else str(part)
+                for part in bot_response
+            )
+        print(f"Bot response: {str(bot_response)[:50]}...")
         
         return BotResponse(
             response=bot_response,

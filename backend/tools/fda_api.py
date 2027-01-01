@@ -1,4 +1,4 @@
-from langchain.tools import tool
+from langchain_core.tools import tool
 import requests
 
 @tool
@@ -35,21 +35,18 @@ def query_fda_api(search_query: str) -> str:
         - do_not_use
     """
     url = f'https://api.fda.gov/drug/label.json?{search_query}'
-    response = requests.get(url)
-    print(response)
-    print(url)
+    response = requests.get(url, timeout=15)
     if response.status_code == 200 and "results" in response.json():
         data = response.json()["results"][0]
-        print(data)
         return {
             "product": data.get("spl_product_data_elements", [None])[0],
             "ingredient_searched": search_query,
             "active_ingredients": data.get("active_ingredient", [None])[0],
-            "interactions": data.get("drug_interactions", [None])[0],
-            "indications_and_usage": data.get("indications_and_usage", [None])[0],
-            "dosage_and_administration": data.get("dosage_and_administration", [None])[0],
-            "warnings": data.get("warnings", [None])[0],
-            "do_not_use": data.get("do_not_use", [None])[0]
+            "interactions": (data.get("drug_interactions", [None])[0] or "")[:3000] or None,
+            "indications_and_usage": (data.get("indications_and_usage", [None])[0] or "")[:3000] or None,
+            "dosage_and_administration": (data.get("dosage_and_administration", [None])[0] or "")[:3000] or None,
+            "warnings": (data.get("warnings", [None])[0] or "")[:3000] or None,
+            "do_not_use": (data.get("do_not_use", [None])[0] or "")[:3000] or None
         }
     else:
         return f"No data found for {search_query}"

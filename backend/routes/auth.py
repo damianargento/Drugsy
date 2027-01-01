@@ -128,7 +128,7 @@ def send_password_reset_email(email: str, token: str):
     
     # Create message
     message = MIMEMultipart("alternative")
-    message["Subject"] = "Password Reset - Drugsy"
+    message["Subject"] = "Password Reset - AmpliaDoc"
     
     # Gmail requires the From address to match the authenticated user
     # So we use the SMTP_USERNAME as From and set Reply-To to our desired FROM_EMAIL
@@ -137,14 +137,14 @@ def send_password_reset_email(email: str, token: str):
     message["To"] = email
     
     # Add a custom header for better identification
-    message["X-Application"] = "Drugsy Password Reset"
+    message["X-Application"] = "AmpliaDoc Password Reset"
     
     # Create HTML version of the message
     html = f"""
     <html>
       <body>
         <h2>Password Reset Request</h2>
-        <p>You have requested to reset your password for your Drugsy account.</p>
+        <p>You have requested to reset your password for your AmpliaDoc account.</p>
         <p>Please click the link below to reset your password:</p>
         <p><a href="{reset_url}">Reset Password</a></p>
         <p>This link will expire in 24 hours.</p>
@@ -157,7 +157,7 @@ def send_password_reset_email(email: str, token: str):
     text = f"""
     Password Reset Request
     
-    You have requested to reset your password for your Drugsy account.
+    You have requested to reset your password for your AmpliaDoc account.
     
     Please click the link below to reset your password:
     {reset_url}

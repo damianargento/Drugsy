@@ -23,6 +23,8 @@ const AppContent: React.FC = () => {
   const [input, setInput] = useState('');
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [backendReady, setBackendReady] = useState(false);
+  const [slowStart, setSlowStart] = useState(false);
   const { isLoggedIn, userInfo } = useAuth();
   const { selectedPatient } = usePatient();
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -36,12 +38,28 @@ const AppContent: React.FC = () => {
     scrollToBottom();
   }, [messages]);
 
+  // Warm up the backend as soon as the page opens, so the cold start
+  // overlaps with the visitor reading/typing instead of their first message.
+  useEffect(() => {
+    let cancelled = false;
+    const warm = async () => {
+      try {
+        await fetch(`${BACKEND_URL}/warmup`);
+        if (!cancelled) setBackendReady(true);
+      } catch {
+        if (!cancelled) setTimeout(warm, 3000);
+      }
+    };
+    warm();
+    return () => { cancelled = true; };
+  }, []);
+
   // Add welcome message when component mounts
   useEffect(() => {
     setMessages([
       {
         role: 'assistant',
-        content: "Hello! I'm Drugsy! I'm here to help doctors manage their patients' medications and provide information about drug interactions, side effects, and dietary recommendations. If you select a patient, I will provide personalized advice based on their medications and chronic conditions."
+        content: "Hello! I'm AmpliaDoc. I'm here to help doctors manage their patients' medications and provide information about drug interactions, side effects, and dietary recommendations. If you select a patient, I will provide personalized advice based on their medications and chronic conditions."
       }
     ]);
   }, []);
@@ -56,6 +74,8 @@ const AppContent: React.FC = () => {
     setMessages([...messages, userMessage]);
     setInput('');
     setIsLoading(true);
+    setSlowStart(!backendReady);
+    const slowTimer = setTimeout(() => setSlowStart(true), 6000);
     
     // Log authentication status before sending message
     const authHeader = axios.defaults.headers.common['Authorization'];
@@ -101,6 +121,8 @@ const AppContent: React.FC = () => {
       };
       setMessages(prevMessages => [...prevMessages, errorMessage]);
     } finally {
+      clearTimeout(slowTimer);
+      setBackendReady(true);
       setIsLoading(false);
     }
   };
@@ -115,7 +137,7 @@ const AppContent: React.FC = () => {
   return (
     <>
       <header className="header">
-        <img src="/images/logo.png" alt="Drugsy Logo" className="logo" />
+        <img src="/images/logo.png" alt="AmpliaDoc" className="logo" />
         <AuthButton />
       </header>
       <main className="main">
@@ -141,7 +163,7 @@ const AppContent: React.FC = () => {
               <div className="message bot-message">
                 <div className="message-content loading">
                   <div className="loading-spinner"></div>
-                  <span>Thinking...</span>
+                  <span>{slowStart ? 'Setting things up… the first answer can take up to a minute while the service wakes up.' : 'Thinking…'}</span>
                 </div>
               </div>
             )}

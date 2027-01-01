@@ -19,29 +19,29 @@
 .logout-button {
   padding: 0.5rem 1rem;
   border: none;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   cursor: pointer;
   font-weight: 500;
   transition: background-color 0.2s;
 }
 
 .login-button {
-  background-color: #7e57c2;
+  background-color: #0E7C7B;
   color: white;
 }
 
 .login-button:hover {
-  background-color: #6a4aa5;
+  background-color: #0a6362;
 }
 
 .register-button {
   background-color: transparent;
-  color: white;
-  border: 1px solid #7e57c2;
+  color: #0E2A38;
+  border: 1px solid #0E7C7B;
 }
 
 .register-button:hover {
-  background-color: rgba(126, 87, 194, 0.1);
+  background-color: rgba(14, 124, 123, 0.08);
 }
 
 .logout-button {
@@ -60,18 +60,18 @@
 }
 
 .user-name {
-  color: white;
+  color: #0E2A38;
   font-weight: 500;
   cursor: pointer;
   display: flex;
   align-items: center;
   padding: 0.5rem;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   transition: background-color 0.2s;
 }
 
 .user-name:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(14, 42, 56, 0.06);
 }
 
 .dropdown-arrow {
@@ -83,8 +83,8 @@
   position: absolute;
   top: 100%;
   right: 0;
-  background-color: #1e2430;
-  border-radius: 0.25rem;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   min-width: 150px;
   z-index: 10;
@@ -93,13 +93,13 @@
 
 .menu-item {
   padding: 0.75rem 1rem;
-  color: white;
+  color: #0E2A38;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
 .menu-item:hover {
-  background-color: rgba(126, 87, 194, 0.2);
+  background-color: rgba(14, 124, 123, 0.14);
 }
 
 /* Modal styles */
@@ -123,7 +123,7 @@
 .modal-content h2 {
   margin-top: 0;
   margin-bottom: 1.5rem;
-  color: white;
+  color: #0E2A38;
   text-align: center;
 }
 
@@ -141,16 +141,16 @@
 .form-group input {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #2D3748;
-  border-radius: 0.25rem;
-  background-color: #2a2e3d;
-  color: white;
+  border: 1px solid #d7e5e3;
+  border-radius: 0.75rem;
+  background-color: #f4f9f8;
+  color: #0E2A38;
   font-size: 1rem;
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: #7e57c2;
+  border-color: #0E7C7B;
 }
 
 .form-actions {
@@ -163,7 +163,7 @@
 .submit-button {
   padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   cursor: pointer;
   font-weight: 500;
   transition: background-color 0.2s;
@@ -171,25 +171,25 @@
 
 .cancel-button {
   background-color: transparent;
-  color: white;
-  border: 1px solid #2D3748;
+  color: #0E2A38;
+  border: 1px solid #d7e5e3;
 }
 
 .cancel-button:hover {
-  background-color: rgba(45, 55, 72, 0.2);
+  background-color: rgba(14, 42, 56, 0.06);
 }
 
 .submit-button {
-  background-color: #7e57c2;
+  background-color: #0E7C7B;
   color: white;
 }
 
 .submit-button:hover:not(:disabled) {
-  background-color: #6a4aa5;
+  background-color: #0a6362;
 }
 
 .submit-button:disabled {
-  background-color: #4a3a6b;
+  background-color: #9db8b5;
   cursor: not-allowed;
 }
 
@@ -198,16 +198,16 @@
   background-color: rgba(229, 57, 53, 0.1);
   color: #e53935;
   padding: 0.75rem;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   margin-bottom: 1.5rem;
   font-size: 0.9rem;
 }
 
 .success-message {
-  background-color: rgba(76, 175, 80, 0.1);
-  color: #4CAF50;
+  background-color: rgba(14, 124, 123, 0.10);
+  color: #0E7C7B;
   padding: 0.75rem;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   margin-bottom: 1.5rem;
   font-size: 0.9rem;
 }
@@ -215,7 +215,7 @@
 .success-redirect {
   margin-top: 1rem;
   text-align: center;
-  color: #4CAF50;
+  color: #0E7C7B;
   font-size: 0.9rem;
   font-style: italic;
 }
@@ -237,7 +237,7 @@
 .text-button {
   background: none;
   border: none;
-  color: #7e57c2;
+  color: #0E7C7B;
   cursor: pointer;
   padding: 0;
   font-size: 0.9rem;
@@ -279,10 +279,10 @@
 }
 
 .add-button {
-  background-color: #4CAF50;
+  background-color: #0E7C7B;
   color: white;
   border: none;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   padding: 0.5rem 1rem;
   cursor: pointer;
   font-size: 0.9rem;
@@ -293,17 +293,17 @@
 }
 
 .add-button:hover {
-  background-color: #388E3C;
+  background-color: #0a6362;
 }
 
 /* Textarea styles */
 textarea {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #2D3748;
-  border-radius: 0.25rem;
-  background-color: #2a2e3d;
-  color: white;
+  border: 1px solid #d7e5e3;
+  border-radius: 0.75rem;
+  background-color: #f4f9f8;
+  color: #0E2A38;
   font-size: 1rem;
   resize: vertical;
   min-height: 100px;
@@ -311,7 +311,7 @@ textarea {
 
 textarea:focus {
   outline: none;
-  border-color: #7e57c2;
+  border-color: #0E7C7B;
 }
 
 /* Button group */
@@ -323,28 +323,28 @@ textarea:focus {
 
 .cancel-button {
   background-color: transparent;
-  color: white;
-  border: 1px solid #2D3748;
+  color: #0E2A38;
+  border: 1px solid #d7e5e3;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   cursor: pointer;
 }
 
 .save-button {
-  background-color: #7e57c2;
+  background-color: #0E7C7B;
   color: white;
   border: none;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   cursor: pointer;
 }
 
 .save-button:hover:not(:disabled) {
-  background-color: #6a4aa5;
+  background-color: #0a6362;
 }
 
 .save-button:disabled {
-  background-color: #4a3a6b;
+  background-color: #9db8b5;
   cursor: not-allowed;
 }
 
@@ -352,30 +352,30 @@ textarea:focus {
 .auth-button {
   padding: 0.5rem 1rem;
   border: none;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   cursor: pointer;
   font-weight: 500;
   transition: background-color 0.2s;
 }
 
 .auth-button.login {
-  background-color: #7e57c2;
+  background-color: #0E7C7B;
   color: white;
 }
 
 .auth-button.login:hover {
-  background-color: #6a4aa5;
+  background-color: #0a6362;
 }
 
 .auth-button.register {
   background-color: transparent;
-  color: white;
-  border: 1px solid #7e57c2;
+  color: #0E2A38;
+  border: 1px solid #0E7C7B;
   margin-left: 0.5rem;
 }
 
 .auth-button.register:hover {
-  background-color: rgba(126, 87, 194, 0.1);
+  background-color: rgba(14, 124, 123, 0.08);
 }
 
 .auth-button.logout {
@@ -391,7 +391,7 @@ textarea:focus {
 .danger-zone {
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #2D3748;
+  border-top: 1px solid #d7e5e3;
 }
 
 .danger-zone h3 {
@@ -401,7 +401,7 @@ textarea:focus {
 }
 
 .danger-zone p {
-  color: #a0aec0;
+  color: #5b737c;
   margin-bottom: 1rem;
   font-size: 0.9rem;
 }
@@ -411,7 +411,7 @@ textarea:focus {
   color: white;
   border: none;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   cursor: pointer;
   font-weight: 500;
   transition: background-color 0.2s;
@@ -436,12 +436,12 @@ textarea:focus {
 }
 
 .delete-account-modal-content {
-  background-color: #1A202C;
+  background-color: #ffffff;
   border-radius: 8px;
   padding: 2rem;
   width: 90%;
   max-width: 500px;
-  color: white;
+  color: #0E2A38;
 }
 
 .delete-account-modal-content h2 {
@@ -460,9 +460,9 @@ textarea:focus {
   width: 100%;
   padding: 0.75rem;
   border: 1px solid #e53935;
-  border-radius: 0.25rem;
-  background-color: #2a2e3d;
-  color: white;
+  border-radius: 0.75rem;
+  background-color: #f4f9f8;
+  color: #0E2A38;
   font-size: 1rem;
   margin-top: 1rem;
   margin-bottom: 1.5rem;
@@ -475,11 +475,11 @@ textarea:focus {
 }
 
 .cancel-delete-btn {
-  background-color: #2D3748;
-  color: #E2E8F0;
-  border: 1px solid #4A5568;
+  background-color: #EAF2F1;
+  color: #334e59;
+  border: 1px solid #8aa3ab;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   cursor: pointer;
   flex: 1;
 }
@@ -489,12 +489,12 @@ textarea:focus {
   color: white;
   border: none;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.25rem;
+  border-radius: 0.75rem;
   cursor: pointer;
   flex: 1;
 }
 
 .confirm-delete-btn:disabled {
-  background-color: #e57373;
+  background-color: #b42318;
   cursor: not-allowed;
 }
